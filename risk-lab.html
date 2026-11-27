@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Risk Lab by MSK FX Cartel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f4;--card:#fff;--ink:#1b1c20;--mut:#62666f;--line:#dcdee3;--gold:#8f6b0f;--up:#1f8a5b;--dn:#c64a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--card:#202226;--ink:#eceae4;--mut:#9a9da5;--line:#33363c;--gold:#d8ac3e;--up:#58b98c;--dn:#e0665e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--card:#202226;--ink:#eceae4;--mut:#9a9da5;--line:#33363c;--gold:#d8ac3e;--up:#58b98c;--dn:#e0665e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:700px;margin:0 auto;padding:20px 16px 32px}
+.br{color:var(--gold);font-weight:600;font-size:15px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 4px}
+.s{color:var(--mut);font-size:14px;margin:0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+label{font-size:13px;color:var(--mut)}
+input{display:block;width:100%;margin-top:4px;padding:10px 12px;font:600 16px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+canvas{display:block;width:100%;height:230px;margin-top:14px;border-radius:8px;background:var(--bg)}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.o div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.o b{display:block;font:600 22px Fraunces,Georgia,serif}
+.o span{font-size:12px;color:var(--mut)}
+.v{margin:12px 0 0;font-size:15px}
+.rw{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.bar{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--dn);border-radius:6px;transition:width .5s}
+.rw b{text-align:right}
+button,.btn{font:600 15px "Hanken Grotesk",system-ui,sans-serif;padding:11px 16px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
+.btn.f{background:var(--gold);color:var(--bg)}
+.f2{margin-top:22px;font-size:12px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="w">
+<div class="br">MSK FX Cartel</div>
+<h1>Will your strategy survive the next <span id="hn">200</span> trades?</h1>
+<p class="s">Set your win rate, reward and risk. Watch 100 possible futures play out, then size your next trade properly.</p>
+
+<section class="c">
+<h2>Survival simulator</h2>
+<p class="s">Each line is one possible future. The gold line is the middle outcome.</p>
+<div class="g">
+<label>Win rate (%)<input id="wr" type="number" inputmode="decimal" value="45" min="1" max="99"></label>
+<label>Reward to risk<input id="rr" type="number" inputmode="decimal" value="2" min="0.2" max="10" step="0.1"></label>
+<label>Risk per trade (%)<input id="rk" type="number" inputmode="decimal" value="2" min="0.1" max="50" step="0.1"></label>
+<label>Number of trades<input id="n" type="number" inputmode="numeric" value="200" min="10" max="1000"></label>
+</div>
+<canvas id="cv" role="img" aria-label="Simulated account balance paths"></canvas>
+<div class="o" id="st"></div>
+<p class="v" id="vd"></p>
+<button id="re" type="button">Run again</button>
+</section>
+
+<section class="c">
+<h2>Same strategy, different risk</h2>
+<p class="s">Chance of a 50% drawdown at four risk sizes, using your win rate and reward to risk.</p>
+<div id="ld"></div>
+</section>
+
+<section class="c">
+<h2>Position size calculator</h2>
+<div class="g">
+<label>Account balance<input id="bal" type="number" inputmode="decimal" value="1000" min="0"></label>
+<label>Risk per trade (%)<input id="rp" type="number" inputmode="decimal" value="1" min="0" step="0.1"></label>
+<label>Stop loss (pips)<input id="sl" type="number" inputmode="decimal" value="20" min="0"></label>
+<label>Pip value per 1.00 lot<input id="pv" type="number" inputmode="decimal" value="10" min="0"></label>
+</div>
+<div class="o">
+<div><b id="o1">–</b><span>Amount at risk</span></div>
+<div><b id="o2">–</b><span>Lot size</span></div>
+<div><b id="o3">–</b><span>Take profit at 2R</span></div>
+</div>
+<p class="s" style="margin-top:10px">Pip value is about 10 for EUR/USD on a USD account. Use your broker’s figure for other pairs. Lot size is rounded down so your risk never goes above your limit.</p>
+</section>
+
+<a id="cta" class="btn f" hidden target="_blank" rel="noopener"></a>
+<p class="f2">Educational simulation built on your own assumptions. It cannot predict results or verify your win rate. Trading carries a high risk of loss, and this is not financial advice.</p>
+</main>
+<script>
+const CTA_URL="index.html",CTA_TEXT="See what MSK FX Cartel offers";
+const $=id=>document.getElementById(id),cl=(v,a,b)=>Math.min(b,Math.max(a,isFinite(v)?v:a)),pc=p=>Math.round(p*100)+"%";
+function mc(wr,rr,rk,n,N,K){const e=[],d=[],c=[];for(let p=0;p<N;p++){let b=1,pk=1,m=0;const a=p<K?[1]:null;for(let i=0;i<n;i++){b*=Math.random()<wr?1+rk*rr:1-rk;if(b>pk)pk=b;const x=1-b/pk;if(x>m)m=x;if(a)a.push(b)}e.push(b);d.push(m);if(a)c.push(a)}return{e:e.sort((a,b)=>a-b),d:d.sort((a,b)=>a-b),c}}
+let cur=[],md=[],raf=0;
+function inp(){const g=id=>+$(id).value;return{wr:cl(g("wr"),1,99)/100,rr:cl(g("rr"),.2,10),rk:cl(g("rk"),.1,50)/100,n:Math.round(cl(g("n"),10,1000))}}
+function draw(k){
+const el=$("cv"),r=el.getBoundingClientRect(),dp=window.devicePixelRatio||1;
+el.width=Math.round(r.width*dp);el.height=Math.round(r.height*dp);
+const x=el.getContext("2d");x.scale(dp,dp);
+const W=r.width,H=r.height,s=getComputedStyle(document.documentElement),up=s.getPropertyValue("--up").trim(),dn=s.getPropertyValue("--dn").trim(),au=s.getPropertyValue("--gold").trim(),ln=s.getPropertyValue("--line").trim();
+let lo=.5,hi=1.5;cur.forEach(a=>a.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v}));
+const n=cur[0].length-1,X=i=>2+i/n*(W-4),Y=v=>H-6-Math.log(v/lo)/Math.log(hi/lo)*(H-12);
+x.strokeStyle=ln;x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(0,Y(1));x.lineTo(W,Y(1));x.stroke();x.setLineDash([]);
+x.globalAlpha=.3;
+cur.forEach(a=>{x.beginPath();for(let i=0;i<=k;i++)i?x.lineTo(X(i),Y(a[i])):x.moveTo(X(0),Y(a[0]));x.strokeStyle=a[k]>=1?up:dn;x.stroke()});
+x.globalAlpha=1;x.lineWidth=2.5;x.strokeStyle=au;x.beginPath();for(let i=0;i<=k;i++)i?x.lineTo(X(i),Y(md[i])):x.moveTo(X(0),Y(md[0]));x.stroke();
+}
+function play(){cancelAnimationFrame(raf);const n=cur[0].length-1;if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw(n);return}const st=Math.max(1,Math.round(n/70));let k=0;const f=()=>{k=Math.min(n,k+st);draw(k);if(k<n)raf=requestAnimationFrame(f)};f()}
+function run(){
+const{wr,rr,rk,n}=inp(),m=mc(wr,rr,rk,n,1000,100);
+cur=m.c;md=cur[0].map((_,i)=>cur.map(a=>a[i]).sort((a,b)=>a-b)[cur.length>>1]);
+const med=m.e[500]-1,win=m.e.filter(v=>v>1).length/1000,p50=m.d.filter(v=>v>=.5).length/1000,wd=m.d[500],ex=wr*rr-(1-wr);
+$("hn").textContent=n;
+$("st").innerHTML=[[(ex>=0?"+":"−")+Math.abs(ex).toFixed(2)+"R","Edge per trade"],[pc(win),"Futures ending in profit"],[(med>=0?"+":"−")+Math.abs(med*100).toFixed(0)+"%","Middle outcome"],[pc(wd),"Typical worst drawdown"],[pc(p50),"Chance of a 50% drawdown"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+$("vd").textContent=ex<=0?`With these numbers you lose ${Math.abs(ex).toFixed(2)}R per trade on average. Cutting risk only slows the losses; it cannot fix the maths.`:p50>.2?"The edge is positive, but this risk size gives a real chance of a deep drawdown. Compare the risk sizes below.":"The edge is positive and survivable at this risk size, provided your win rate holds up in live trading.";
+const L=[1,2,5,10].map(r=>[r,mc(wr,rr,r/100,n,400,0).d.filter(v=>v>=.5).length/400]);
+$("ld").innerHTML=L.map(([r,q])=>`<div class="rw"><span>${r}% risk</span><div class="bar"><i style="width:${q*100}%"></i></div><b>${pc(q)}</b></div>`).join("");
+play();
+}
+function calc(){const b=+$("bal").value,p=+$("rp").value,s=+$("sl").value,v=+$("pv").value,r=b*p/100,ok=b>0&&p>0&&s>0&&v>0,f=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+$("o1").textContent=ok?f(r):"–";$("o2").textContent=ok?f(Math.floor(r/(s*v)*100)/100):"–";$("o3").textContent=ok?`${f(r*2)} (${s*2} pips)`:"–"}
+let t;document.querySelectorAll("#wr,#rr,#rk,#n").forEach(e=>e.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(run,300)}));
+document.querySelectorAll("#bal,#rp,#sl,#pv").forEach(e=>e.addEventListener("input",calc));
+$("re").addEventListener("click",run);
+addEventListener("resize",()=>{if(cur.length)draw(cur[0].length-1)});
+if(CTA_URL){const a=$("cta");a.href=CTA_URL;a.textContent=CTA_TEXT;a.hidden=false}
+calc();run();
+</script>
+</body>
+</html>

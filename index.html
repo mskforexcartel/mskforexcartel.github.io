@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSK FX Cartel: forex education and signals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f4;--card:#fff;--ink:#1b1c20;--mut:#62666f;--line:#dcdee3;--gold:#8f6b0f;--up:#1f8a5b;--dn:#c64a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--card:#202226;--ink:#eceae4;--mut:#9a9da5;--line:#33363c;--gold:#d8ac3e;--up:#58b98c;--dn:#e0665e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181b;--card:#202226;--ink:#eceae4;--mut:#9a9da5;--line:#33363c;--gold:#d8ac3e;--up:#58b98c;--dn:#e0665e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:680px;margin:0 auto;padding:34px 20px 110px}
+.br{color:var(--gold);font-weight:600;font-size:16px}
+h1{font:600 clamp(34px,10vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:18px;color:var(--mut);margin:0;max-width:34em}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button,.btn{font:600 15px "Hanken Grotesk",system-ui,sans-serif;padding:12px 18px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);text-decoration:none;display:inline-block;cursor:pointer}
+.f{background:var(--gold);color:var(--bg)}
+.sm{padding:7px 12px;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-height:150px;margin-top:28px}
+#kd g{opacity:0;animation:in .5s forwards}
+@keyframes in{to{opacity:1}}
+section{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+h2{font:600 22px Fraunces,Georgia,serif;margin:0 0 10px}
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0;color:var(--mut)}
+p{margin:0 0 10px}
+section a{color:var(--gold);font-weight:600}
+.s{color:var(--mut);font-size:14px}
+.f2{margin-top:34px;font-size:12px;color:var(--mut)}
+.lr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+#pb{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:var(--gold);z-index:5}
+#rk{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--gold);padding:4px 10px;border-radius:99px}
+#tt{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:6;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s}
+#tt.on{transform:none;opacity:1;pointer-events:auto}
+#gb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7}
+#gp{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:min(92vw,360px);max-height:60vh;display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;z-index:7;overflow:hidden}
+#gp.on{display:flex}
+#gm{padding:12px;overflow:auto;flex:1}
+.m{margin:0 0 8px;padding:8px 10px;border-radius:10px;font-size:14px;background:var(--bg)}
+.m.u{background:var(--gold);color:var(--bg);margin-left:28px}
+.m a{margin-top:8px}
+#ch{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#gf{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+#gi{flex:1;min-width:0;padding:8px 10px;font:16px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:14px;max-width:min(92vw,420px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{font:600 22px Fraunces,Georgia,serif;margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){#kd g{animation:none;opacity:1}#tt{transition:none}}
+</style>
+</head>
+<body>
+<div id="pb"></div><div id="rk">Rank: Newcomer</div>
+<main class="w">
+<header>
+<div class="br">MSK FX Cartel</div>
+<h1>Trade like you plan to be here next year.</h1>
+<p class="lead">Daily market recaps, rotating lessons and curated forex signals, with the risk maths explained so you know what every trade can cost you.</p>
+<div class="act">
+<a class="btn f" data-rl target="_blank" rel="noopener">Try the free Risk Lab</a>
+<a class="btn" id="jn" hidden target="_blank" rel="noopener"></a>
+</div>
+<p class="s" style="margin-top:14px">Scroll down to rank up and unlock free lessons.</p>
+<svg id="kd" viewBox="0 0 320 90" role="img" aria-label="Candlestick chart illustration"></svg>
+</header>
+
+<section>
+<h2>What you get</h2>
+<dl>
+<dt>Daily market recaps</dt><dd>What moved, why it moved and what to watch next, in plain language.</dd>
+<dt>Rotating lessons</dt><dd>One topic at a time, from position sizing to reading a chart.</dd>
+<dt>Curated signals</dt><dd>Trade ideas shared with the education to understand them, so you decide what to take.</dd>
+</dl>
+</section>
+
+<section>
+<h2>Risk comes first</h2>
+<p>Trading leveraged products carries a high risk of loss, and most retail traders lose money. Nothing here promises profit.</p>
+<p>That is why position sizing and drawdown limits come before any signal. Staying in the game is the first skill.</p>
+</section>
+
+<section>
+<h2>Test your own numbers</h2>
+<p>The free Risk Lab simulates 100 possible futures from your win rate, reward and risk, then works out the right lot size for your next trade.</p>
+<p><a data-rl target="_blank" rel="noopener">Open the Risk Lab</a></p>
+</section>
+
+<section>
+<h2>Your Cartel rank</h2>
+<p class="s">Each rank you reach by scrolling unlocks a free lesson.</p>
+<div id="ul"></div>
+</section>
+
+<p class="f2">MSK FX Cartel provides education and general information, not personalised financial advice. Trading leveraged products carries a high risk of loss. Signals are never guaranteed, and past results do not predict future ones.</p>
+</main>
+
+<div id="tt" role="status"><span id="tx"></span><button class="sm f" id="tb" type="button">Read</button></div>
+<button class="f" id="gb" type="button" aria-expanded="false" aria-controls="gp">Ask the guide</button>
+<div id="gp"><div id="gm" aria-live="polite"></div><div id="ch"></div><form id="gf"><input id="gi" placeholder="Ask about risk, signals, joining" aria-label="Ask the guide"><button class="sm f">Send</button></form></div>
+<dialog id="dg"><h3 id="dt"></h3><p id="db"></p><form method="dialog"><button class="sm">Close</button></form></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const RISK="risk-lab.html",JOIN_URL="https://chat.whatsapp.com/BIlY7ZR0UkqK44sucDzbJJ?mode=gi_t",JOIN_TEXT="Join on WhatsApp";
+document.querySelectorAll("[data-rl]").forEach(a=>a.href=RISK);
+if(JOIN_URL){const a=$("jn");a.href=JOIN_URL;a.textContent=JOIN_TEXT;a.hidden=false}
+(function(){let p=30,s=11,h="";const r=()=>(s=s*16807%2147483647)/2147483647,Y=v=>86-v;
+for(let i=0;i<30;i++){const o=p,c=o+(r()-.5)*9,hi=Math.max(o,c)+r()*4,lo=Math.min(o,c)-r()*4,x=8+i*10.3,col=c>=o?"var(--up)":"var(--dn)";
+h+=`<g style="animation-delay:${i*45}ms"><line x1="${x}" x2="${x}" y1="${Y(hi)}" y2="${Y(lo)}" stroke="${col}"/><rect x="${x-3}" y="${Y(Math.max(o,c))}" width="6" height="${Math.max(1.5,Math.abs(c-o))}" fill="${col}"/></g>`;p=c}
+$("kd").innerHTML=h})();
+const L=[["The 1% rule","Risk about 1% of your account on any trade. On a 1,000 account that is 10 per trade, so ten losses in a row cost roughly 10%, not the account."],["Why win rate is not enough","A 40% win rate can still make money if your winners are 2.5 times your losers: 0.4 × 2.5 − 0.6 = +0.4R per trade. A 70% win rate with tiny winners can lose."],["Stop loss before entry","Decide where the trade is wrong before you enter. Then size the position from that distance, not from how much you hope to make."],["Keep a journal","Log entry, stop, target, reason and result for every trade. After 30 trades your own data shows what works, which beats any signal."]];
+const ranks=["Newcomer","Reader","Analyst","Strategist","Cartel"],cuts=[0,.2,.45,.7,.95],seen=new Set();let tm;
+function show(i){$("dt").textContent=L[i][0];$("db").textContent=L[i][1];$("dg").showModal()}
+function renderL(){$("ul").innerHTML="";L.forEach((l,i)=>{const d=document.createElement("div"),s=document.createElement("span"),ok=seen.has(i+1);d.className="lr";s.textContent=(ok?"":"Locked: ")+l[0];d.append(s);if(ok){const b=document.createElement("button");b.className="sm";b.type="button";b.textContent="Read";b.onclick=()=>show(i);d.append(b)}else d.style.opacity=.6;$("ul").append(d)})}
+function unlock(i){seen.add(i);renderL();$("tx").textContent="Unlocked: "+L[i-1][0];$("tb").onclick=()=>{$("tt").classList.remove("on");show(i-1)};$("tt").classList.add("on");clearTimeout(tm);tm=setTimeout(()=>$("tt").classList.remove("on"),5000)}
+function onScroll(){const d=document.documentElement,f=Math.min(1,Math.max(0,scrollY/((d.scrollHeight-innerHeight)||1)));$("pb").style.width=f*100+"%";let r=0;cuts.forEach((c,i)=>{if(f>=c)r=i});$("rk").textContent="Rank: "+ranks[r];for(let i=1;i<=r;i++)if(!seen.has(i))unlock(i)}
+addEventListener("scroll",onScroll,{passive:true});renderL();onScroll();
+const A=[[/join|whatsapp|group|sign ?up|start/,"Tap the join button and you are in the group, where recaps and lessons are shared.",1],[/signal|trade idea/,"Signals are trade ideas shared with the education behind them. None are guaranteed and any trade can lose, so keep every position small. The Risk Lab shows how.",0],[/risk|safe|scam|legit|guarantee|profit|money|win/,"Trading leveraged products carries a high risk of loss and most retail traders lose money. Nothing here promises profit. Start by testing your numbers in the Risk Lab.",2],[/size|lot|calc|stop|1%|drawdown|simulat/,"The Risk Lab simulates 100 possible futures from your win rate, reward and risk, then gives your lot size. It is free.",2],[/price|cost|pay|tier|free/,"Prices are not listed on this page. Ask in the WhatsApp group.",1],[/what|about|offer|cartel|get/,"MSK FX Cartel shares daily market recaps, rotating lessons and curated forex signals, with the risk maths explained.",0]];
+function say(t,cls,link){const m=document.createElement("p");m.className="m "+(cls||"");m.textContent=t;if(link){const a=document.createElement("a");a.className="btn f sm";a.href=link==1?JOIN_URL:RISK;a.target="_blank";a.rel="noopener";a.textContent=link==1?JOIN_TEXT:"Open the Risk Lab";m.append(document.createElement("br"),a)}$("gm").append(m);$("gm").scrollTop=1e5}
+function ask(q){say(q,"u");const t=q.toLowerCase(),h=A.find(a=>a[0].test(t));setTimeout(()=>h?say(h[1],"",h[2]):say("I can answer questions about what you get, risk, the Risk Lab and joining. For anything else, ask in the WhatsApp group.","",1),350)}
+$("gb").onclick=()=>{const o=$("gp").classList.toggle("on");$("gb").setAttribute("aria-expanded",o);if(o&&!$("gm").children.length)say("Hi, I’m the Cartel guide. My answers are automated and cover this site, risk and joining.")};
+["What do I get?","Are signals guaranteed?","How do I size a trade?","How do I join?"].forEach(q=>{const b=document.createElement("button");b.className="sm";b.type="button";b.textContent=q;b.onclick=()=>ask(q);$("ch").append(b)});
+$("gf").onsubmit=e=>{e.preventDefault();const v=$("gi").value.trim();if(v){$("gi").value="";ask(v)}};
+</script>
+</body>
+</html>
